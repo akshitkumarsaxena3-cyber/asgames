@@ -4168,14 +4168,6 @@ def serve_sw():
     response.headers['Service-Worker-Allowed'] = '/'
     return response
 
-@app.route('/api/download/apk')
-@app.route('/downloads/<path:filename>')
-def serve_apk_download(filename='ASGames_v2.4.0.apk'):
-    if filename == 'BDGWin_v2.4.0.apk':
-        filename = 'ASGames_v2.4.0.apk'
-    dl_dir = os.path.join(BASE_DIR, 'downloads')
-    return send_from_directory(dl_dir, filename, as_attachment=True, mimetype='application/vnd.android.package-archive')
-
 @app.route('/favicon.ico')
 def serve_favicon():
     resp = send_from_directory(BASE_DIR, 'favicon.ico', mimetype='image/x-icon')
