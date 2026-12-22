@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AS Games - Official Color Prediction, Satta King & Ludo Platform</title>
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👑</text></svg>">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Style CSS -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="mobile-container">
+        <!-- Top Sticky Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <div class="brand-logo" onclick="switchTab('home')">
+                    <span class="crown-icon"><i class="fa-solid fa-crown"></i></span>
+                    <span class="brand-text">AS <span class="gold-text">GAMES</span></span>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="user-quick-bal" id="header-balance-wrap" style="display: none;">
+                    <span class="currency">Rs.</span>
+                    <span class="amount" id="header-balance">0.00</span>
+                    <button class="refresh-btn" onclick="fetchUserInfo()" title="Refresh Balance"><i class="fa-solid fa-arrows-rotate"></i></button>
+                </div>
+                <button class="login-header-btn" id="header-login-btn" onclick="openAuthModal('login')">
+                    <i class="fa-solid fa-arrow-right-to-bracket"></i> Login
+                </button>
+            </div>
+        </header>
+
+        <!-- Winners Ticker Marquee -->
+        <div class="ticker-bar">
+            <div class="ticker-icon"><i class="fa-solid fa-bullhorn"></i></div>
+            <div class="ticker-content">
+                <div class="marquee-text" id="marquee-text">
+                    🎉 Player 031****82 won Rs. 4,500 on Win Go! • 💎 Player 030****14 won Rs. 9,000 on Gali Jodi 47! • 🎲 Player 034****99 won Rs. 2,750 on Ludo Dice 6! • ⚡ Fast deposits via UPI QR Code, Easypaisa, JazzCash & Bank! • 🎁 Fast 24/7 withdrawals to saved Bank / UPI!
+                </div>
+            </div>
+        </div>
+
+        <!-- MAIN VIEWS CONTAINER -->
+        <main class="views-wrapper">
+            
+            <!-- ================= VIEW: HOME ================= -->
+            <section id="view-home" class="app-view active">
+                <!-- Hero Banner Carousel -->
+                <div class="hero-banner">
+                    <div class="banner-badge">HOT 2026</div>
+                    <div class="banner-info">
+                        <h2>WIN GO & SATTA KING</h2>
+                        <p>Color Prediction, Original Gali Disawar & Ludo Games with live internet results!</p>
+                        <button class="play-now-btn" onclick="switchTab('wingo')">PLAY NOW <i class="fa-solid fa-circle-play"></i></button>
+                    </div>
+                    <div class="banner-graphic">
+                        <div class="floating-dice">🎲</div>
+                        <div class="floating-ball ball-green">G</div>
+                        <div class="floating-ball ball-red">R</div>
+                    </div>
+                </div>
+
+                <!-- Wallet Quick Action Cards -->
+                <div class="quick-wallet-bar">
+                    <div class="wallet-stat">
+                        <span class="label"><i class="fa-solid fa-wallet"></i> Wallet Balance</span>
+                        <h3 class="val">Rs. <span id="home-balance">0.00</span></h3>
+                    </div>
+                    <div class="wallet-btns">
+                        <button class="btn-deposit" onclick="switchTab('recharge')"><i class="fa-solid fa-qrcode"></i> Deposit / QR</button>
+                        <button class="btn-withdraw" onclick="switchTab('withdraw')"><i class="fa-solid fa-money-bill-transfer"></i> Withdraw</button>
+                    </div>
+                </div>
+
+                <!-- Game Categories Grid -->
+                <div class="section-title">
+                    <span><i class="fa-solid fa-fire text-gold"></i> Popular Games</span>
+                </div>
+
+                <div class="games-grid">
+                    <!-- Win Go 1M -->
+                    <div class="game-card highlight-card" onclick="switchTab('wingo')">
+                        <div class="game-tag">1 MIN</div>
+                        <div class="game-icon-box">
+                            <i class="fa-solid fa-clock-rotate-left"></i>
+                        </div>
+                        <div class="game-meta">
+                            <h4>Win Go 1M</h4>
+                            <p>Fast 60s color lottery</p>
+                        </div>
+                        <span class="play-arrow"><i class="fa-solid fa-play"></i></span>
+                    </div>
+
+                    <!-- Original Satta King -->
+                    <div class="game-card satta-card" onclick="switchTab('satta')">
+                        <div class="game-tag live-tag">LIVE NET</div>
+                        <div class="game-icon-box satta-icon-box">
+                            <i class="fa-solid fa-clover"></i>
+                        </div>
+                        <div class="game-meta">
+                            <h4>Satta King</h4>
+                            <p>Gali, Disawar, FRBD, GZBD</p>
+                        </div>
+                        <span class="play-arrow"><i class="fa-solid fa-play"></i></span>
+                    </div>
+
+                    <!-- Ludo Dice -->
+                    <div class="game-card ludo-card" onclick="switchTab('ludo')">
+                        <div class="game-tag hot-tag">5.5X WIN</div>
+                        <div class="game-icon-box ludo-icon-box">
+                            <i class="fa-solid fa-dice"></i>
+                        </div>
+                        <div class="game-meta">
+                            <h4>Ludo Dice</h4>
+                            <p>Playable dice roll game</p>
+                        </div>
+                        <span class="play-arrow"><i class="fa-solid fa-play"></i></span>
+                    </div>
+
+                    <!-- Trx Win Go -->
+                    <div class="game-card" onclick="showToast('Trx Win Go blockchain opens in next update', 'info')">
+                        <div class="game-tag crypto-tag">BLOCKCHAIN</div>
+                        <div class="game-icon-box crypto-box">
+                            <i class="fa-brands fa-ethereum"></i>
+                        </div>
+                        <div class="game-meta">
+                            <h4>Trx Win Go</h4>
+                            <p>Tron hash lottery</p>
+                        </div>
+                        <span class="play-arrow"><i class="fa-solid fa-play"></i></span>
+                    </div>
+
+                    <!-- K3 Lotre -->
+                    <div class="game-card" onclick="showToast('K3 Dice coming soon!', 'info')">
+                        <div class="game-tag">DICE</div>
+                        <div class="game-icon-box">
+                            <i class="fa-solid fa-dice-three"></i>
+                        </div>
+                        <div class="game-meta">
+                            <h4>K3 Lottery</h4>
+                            <p>3 Dice sum game</p>
+                        </div>
+                        <span class="play-arrow"><i class="fa-solid fa-play"></i></span>
+                    </div>
+
+                    <!-- Aviator Crash -->
+                    <div class="game-card crash-card" onclick="showToast('Aviator crash game coming soon!', 'info')">
+                        <div class="game-tag hot-tag">HOT</div>
+                        <div class="game-icon-box crash-box">
+                            <i class="fa-solid fa-plane-departure"></i>
+                        </div>
+                        <div class="game-meta">
+                            <h4>Aviator</h4>
+                            <p>Cashout multiplier</p>
+                        </div>
+                        <span class="play-arrow"><i class="fa-solid fa-play"></i></span>
+                    </div>
+                </div>
+
+                <!-- Live Winning Rank -->
+                <div class="section-title">
+                    <span><i class="fa-solid fa-trophy text-gold"></i> Today's Top Winners</span>
+                </div>
+                <div class="leaderboard-list">
+                    <div class="rank-item rank-1">
+                        <span class="rank-badge">1</span>
+                        <div class="rank-user">
+                            <span class="rank-avatar"><i class="fa-solid fa-user-astronaut"></i></span>
+                            <span class="rank-phone">0300****519</span>
+                        </div>
+                        <span class="rank-payout">+ Rs. 148,200</span>
+                    </div>
+                    <div class="rank-item rank-2">
+                        <span class="rank-badge">2</span>
+                        <div class="rank-user">
+                            <span class="rank-avatar"><i class="fa-solid fa-user-ninja"></i></span>
+                            <span class="rank-phone">0312****884</span>
+                        </div>
+                        <span class="rank-payout">+ Rs. 92,400</span>
+                    </div>
+                    <div class="rank-item rank-3">
+                        <span class="rank-badge">3</span>
+                        <div class="rank-user">
+                            <span class="rank-avatar"><i class="fa-solid fa-user-tie"></i></span>
+                            <span class="rank-phone">0345****102</span>
+                        </div>
+                        <span class="rank-payout">+ Rs. 64,800</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= VIEW: WIN GO GAME ================= -->
+            <section id="view-wingo" class="app-view">
+                <!-- Win Go Mode Selector Tabs -->
+                <div class="wingo-tabs">
+                    <button class="w-tab active" data-mode="1m">
+                        <i class="fa-regular fa-clock"></i> Win Go 1Min
+                    </button>
+                    <button class="w-tab" onclick="showToast('Win Go 3Min available soon', 'info')">
+                        <i class="fa-regular fa-clock"></i> Win Go 3Min
+                    </button>
+                    <button class="w-tab" onclick="showToast('Win Go 5Min available soon', 'info')">
+                        <i class="fa-regular fa-clock"></i> Win Go 5Min
+                    </button>
+                </div>
+
+                <!-- Win Go Header Board: Period & Live Countdown -->
+                <div class="game-board-card">
+                    <div class="board-top">
+                        <div class="period-box">
+                            <span class="title"><i class="fa-solid fa-receipt"></i> Period</span>
+                            <span class="number" id="current-period-display">Loading...</span>
+                        </div>
+                        <div class="countdown-box">
+                            <span class="title"><i class="fa-solid fa-stopwatch"></i> Count Down</span>
+                            <div class="timer-display" id="timer-display">
+                                <span class="time-block" id="timer-min">00</span>
+                                <span class="time-colon">:</span>
+                                <span class="time-block" id="timer-sec">00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Freezing Overlay for last 5 seconds -->
+                    <div class="freeze-overlay" id="freeze-overlay" style="display: none;">
+                        <div class="freeze-content">
+                            <span class="freeze-title">BETTING CLOSED</span>
+                            <div class="big-counter" id="freeze-counter">5</div>
+                            <span class="freeze-sub">Waiting for round outcome...</span>
+                        </div>
+                    </div>
+
+                    <!-- Betting Buttons: Colors -->
+                    <div class="bet-color-row">
+                        <button class="btn-color btn-green" onclick="openBetSlip('color', 'green', 'Green (2x / 1.5x)')">
+                            <span>Green</span>
+                            <small>2x</small>
+                        </button>
+                        <button class="btn-color btn-violet" onclick="openBetSlip('color', 'violet', 'Violet (4.5x)')">
+                            <span>Violet</span>
+                            <small>4.5x</small>
+                        </button>
+                        <button class="btn-color btn-red" onclick="openBetSlip('color', 'red', 'Red (2x / 1.5x)')">
+                            <span>Red</span>
+                            <small>2x</small>
+                        </button>
+                    </div>
+
+                    <!-- Betting Buttons: Numbers 0 to 9 -->
+                    <div class="number-grid">
+                        <button class="num-btn num-0" onclick="openBetSlip('number', '0', 'Number 0 (9x)')">0</button>
+                        <button class="num-btn num-1" onclick="openBetSlip('number', '1', 'Number 1 (9x)')">1</button>
+                        <button class="num-btn num-2" onclick="openBetSlip('number', '2', 'Number 2 (9x)')">2</button>
+                        <button class="num-btn num-3" onclick="openBetSlip('number', '3', 'Number 3 (9x)')">3</button>
+                        <button class="num-btn num-4" onclick="openBetSlip('number', '4', 'Number 4 (9x)')">4</button>
+                        <button class="num-btn num-5" onclick="openBetSlip('number', '5', 'Number 5 (9x)')">5</button>
+                        <button class="num-btn num-6" onclick="openBetSlip('number', '6', 'Number 6 (9x)')">6</button>
+                        <button class="num-btn num-7" onclick="openBetSlip('number', '7', 'Number 7 (9x)')">7</button>
+                        <button class="num-btn num-8" onclick="openBetSlip('number', '8', 'Number 8 (9x)')">8</button>
+                        <button class="num-btn num-9" onclick="openBetSlip('number', '9', 'Number 9 (9x)')">9</button>
+                    </div>
+
+                    <!-- Betting Buttons: Big / Small -->
+                    <div class="bet-size-row">
+                        <button class="btn-size btn-big" onclick="openBetSlip('size', 'big', 'Big [5-9] (2x)')">
+                            <span>Big</span>
+                            <small>2x</small>
+                        </button>
+                        <button class="btn-size btn-small" onclick="openBetSlip('size', 'small', 'Small [0-4] (2x)')">
+                            <span>Small</span>
+                            <small>2x</small>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- History / Trend Tabs -->
+                <div class="wingo-history-section">
+                    <div class="history-tabs">
+                        <button class="h-tab active" onclick="switchHistoryTab('record')">Game Record</button>
+                        <button class="h-tab" onclick="switchHistoryTab('chart')">Trend Chart</button>
+                        <button class="h-tab" onclick="switchHistoryTab('mybets')">My Bets</button>
+                    </div>
+
+                    <!-- Tab: Game Record -->
+                    <div id="htab-record" class="htab-content active">
+                        <div class="table-responsive">
+                            <table class="history-table">
+                                <thead>
+                                    <tr>
+                                        <th>Period</th>
+                                        <th>Number</th>
+                                        <th>Size</th>
+                                        <th>Color</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="history-table-body">
+                                    <tr><td colspan="4" class="text-center">Loading game history...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Tab: Trend Chart -->
+                    <div id="htab-chart" class="htab-content">
+                        <div class="trend-chart-box" id="trend-chart-box"></div>
+                    </div>
+
+                    <!-- Tab: My Bets -->
+                    <div id="htab-mybets" class="htab-content">
+                        <div id="my-bets-list">
+                            <p class="text-center text-muted py-3">Please login to view your betting records.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= VIEW: SATTA KING (GALI / DISAWAR) ================= -->
+            <section id="view-satta" class="app-view">
+                <div class="satta-header-banner">
+                    <div class="satta-badge"><i class="fa-solid fa-wifi"></i> AUTO SYNC (INTERNET)</div>
+                    <h2>ORIGINAL SATTA KING</h2>
+                    <p>Disawar, Faridabad, Ghaziabad & Gali Live Results & Jodi / Haruf Betting</p>
+                </div>
+
+                <!-- Live Results Cards for 4 Core Markets -->
+                <div class="satta-markets-grid">
+                    <div class="satta-box dswr">
+                        <span class="m-title">DISAWAR</span>
+                        <div class="m-time">Morning 05:00 AM</div>
+                        <div class="m-result" id="satta-res-DISAWAR">--</div>
+                    </div>
+                    <div class="satta-box frbd">
+                        <span class="m-title">FARIDABAD</span>
+                        <div class="m-time">Evening 06:00 PM</div>
+                        <div class="m-result" id="satta-res-FARIDABAD">--</div>
+                    </div>
+                    <div class="satta-box gzbd">
+                        <span class="m-title">GHAZIABAD</span>
+                        <div class="m-time">Night 09:50 PM</div>
+                        <div class="m-result" id="satta-res-GHAZIABAD">--</div>
+                    </div>
+                    <div class="satta-box gali">
+                        <span class="m-title">GALI</span>
+                        <div class="m-time">Night 11:25 PM</div>
+                        <div class="m-result" id="satta-res-GALI">--</div>
+                    </div>
+                </div>
+
+                <!-- Satta Bet Slip Card -->
+                <div class="card mt-3">
+                    <h3 class="card-heading"><i class="fa-solid fa-ticket text-gold"></i> Place Satta Bet</h3>
+                    
+                    <div class="form-group">
+                        <label>Select Market</label>
+                        <select id="satta-market-select" class="form-control">
+                            <option value="GALI">Gali (Night 11:25 PM)</option>
+                            <option value="DISAWAR">Disawar (Morning 05:00 AM)</option>
+                            <option value="FARIDABAD">Faridabad (Evening 06:00 PM)</option>
+                            <option value="GHAZIABAD">Ghaziabad (Night 09:50 PM)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Select Bet Type</label>
+                        <div class="satta-type-chips">
+                            <button class="chip-type active" data-type="jodi" onclick="setSattaBetType('jodi')">Single Jodi (90x)</button>
+                            <button class="chip-type" data-type="haruf_andar" onclick="setSattaBetType('haruf_andar')">Haruf Andar (9x)</button>
+                            <button class="chip-type" data-type="haruf_bahar" onclick="setSattaBetType('haruf_bahar')">Haruf Bahar (9x)</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label id="satta-number-label">Enter Jodi Number (00 to 99):</label>
+                        <input type="number" id="satta-number-input" class="form-control text-gold font-weight-bold" placeholder="e.g. 47" min="0" max="99">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Bet Amount (Rs.)</label>
+                        <div class="preset-chips mb-2">
+                            <button class="chip" onclick="setSattaAmount(50)">50</button>
+                            <button class="chip active" onclick="setSattaAmount(100)">100</button>
+                            <button class="chip" onclick="setSattaAmount(500)">500</button>
+                            <button class="chip" onclick="setSattaAmount(1000)">1000</button>
+                        </div>
+                        <input type="number" id="satta-amount-input" class="form-control" value="100" min="10">
+                    </div>
+
+                    <div class="total-summary-row">
+                        <span>Potential Payout:</span>
+                        <strong class="total-price text-success" id="satta-payout-calc">Rs. 9,000</strong>
+                    </div>
+
+                    <button class="btn-primary w-100 mt-2" onclick="submitSattaBet()">
+                        <i class="fa-solid fa-check-circle"></i> PLACE SATTA BET
+                    </button>
+                </div>
+
+                <!-- Past Results Chart Table -->
+                <div class="card mt-3">
+                    <h3 class="card-heading"><i class="fa-solid fa-table-list text-gold"></i> Satta King Live Chart</h3>
+                    <div class="table-responsive">
+                        <table class="history-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Market</th>
+                                    <th>Result</th>
+                                    <th>Source</th>
+                                </tr>
+                            </thead>
+                            <tbody id="satta-chart-body">
+                                <tr><td colspan="4" class="text-center text-muted">Loading live Satta chart...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- My Satta Bets List -->
+                <div class="card mt-3">
+                    <h3 class="card-heading"><i class="fa-solid fa-receipt text-gold"></i> My Satta Bets</h3>
+                    <div id="my-satta-bets-list">
+                        <p class="text-center text-muted py-2">Login to see your Satta bets.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= VIEW: CLASSIC LUDO BOARD & TOKENS ================= -->
+            <section id="view-ludo" class="app-view">
+                <!-- Arena Top Bar -->
+                <div class="ludo-arena-bar">
+                    <div class="arena-info">
+                        <span class="arena-pot text-gold"><i class="fa-solid fa-trophy"></i> Prize Pool: Rs. <span id="ludo-active-pot">36.00</span></span>
+                        <span class="arena-id" id="ludo-active-room-id">CLASSIC LUDO BATTLE</span>
+                    </div>
+                    <div class="mode-pills">
+                        <button class="chip-type active" id="ludo-mode-2p" onclick="setLudoGameMode('2p')">2P Quick (1v1)</button>
+                        <button class="chip-type" id="ludo-mode-4p" onclick="setLudoGameMode('4p')">4P Classic</button>
+                    </div>
+                </div>
+
+                <!-- Match Stake & Start Action Bar -->
+                <div class="card p-2 mb-2">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <small class="text-muted"><i class="fa-solid fa-coins text-gold"></i> Select Stake:</small>
+                        <span class="text-gold font-weight-bold" id="ludo-prize-preview">Win Rs. 36.00 (2X!)</span>
+                    </div>
+                    <div class="preset-chips mb-2" id="ludo-fee-selector">
+                        <button class="chip active" onclick="setLudoLobbyFee(20)">Rs. 20</button>
+                        <button class="chip" onclick="setLudoLobbyFee(50)">Rs. 50</button>
+                        <button class="chip" onclick="setLudoLobbyFee(100)">Rs. 100</button>
+                        <button class="chip" onclick="setLudoLobbyFee(500)">Rs. 500</button>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button class="btn-primary flex-1 font-weight-bold py-2" id="ludo-start-btn" onclick="startLudoMatchmaking()">
+                            <i class="fa-solid fa-play"></i> START MATCH
+                        </button>
+                        <button class="btn-outline-gold" id="ludo-practice-btn" onclick="startLudoPractice()" title="Free Practice vs AI">
+                            <i class="fa-solid fa-robot"></i> Practice
+                        </button>
+                        <button class="btn-outline-gold" id="ludo-exit-btn" onclick="leaveLudoMatch()" style="display: none;" title="Leave match">
+                            <i class="fa-solid fa-arrow-right-from-bracket"></i> Exit
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Player Info Strips (Red You, Green Opponent, Yellow Bot, Blue Opponent) -->
+                <div class="ludo-players-strip" id="ludo-players-strip">
+                    <div class="ludo-player-card red active" id="pcard-red">
+                        <div class="p-avatar"><i class="fa-solid fa-chess-pawn"></i></div>
+                        <div class="p-meta">
+                            <span class="p-name" id="pname-red">You (RED)</span>
+                            <small class="p-turn" id="pturn-red">Your Turn!</small>
+                        </div>
+                    </div>
+                    <div class="ludo-player-card green" id="pcard-green" style="display: none;">
+                        <div class="p-avatar"><i class="fa-solid fa-robot"></i></div>
+                        <div class="p-meta">
+                            <span class="p-name" id="pname-green">Player 2 (GREEN)</span>
+                            <small class="p-turn" id="pturn-green">Waiting...</small>
+                        </div>
+                    </div>
+                    <div class="ludo-player-card yellow" id="pcard-yellow">
+                        <div class="p-avatar"><i class="fa-solid fa-robot"></i></div>
+                        <div class="p-meta">
+                            <span class="p-name" id="pname-yellow">Smart_Bot (YELLOW)</span>
+                            <small class="p-turn" id="pturn-yellow">Waiting...</small>
+                        </div>
+                    </div>
+                    <div class="ludo-player-card blue" id="pcard-blue" style="display: none;">
+                        <div class="p-avatar"><i class="fa-solid fa-robot"></i></div>
+                        <div class="p-meta">
+                            <span class="p-name" id="pname-blue">Player 4 (BLUE)</span>
+                            <small class="p-turn" id="pturn-blue">Waiting...</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- THE 15x15 AUTHENTIC LUDO BOARD WITH ALL REAL 3D GOTIS -->
+                <div class="ludo-board-wrapper">
+                    <div class="ludo-board" id="ludo-board-grid">
+                        <!-- 15x15 cells and all 16 3D Gotis generated dynamically -->
+                    </div>
+                </div>
+
+                <!-- Ludo Bottom Controller & Interactive 3D Dice -->
+                <div class="ludo-bottom-controller">
+                    <div class="ludo-dice-box" onclick="handleDiceClick()">
+                        <div class="ludo-dice-face" id="arena-dice-face">🎲</div>
+                        <span class="dice-num-lbl" id="arena-dice-val">Tap to Roll</span>
+                    </div>
+                    <div class="ludo-action-col">
+                        <div class="ludo-status-text" id="arena-status-msg">Tap ROLL DICE or START MATCH to play!</div>
+                        <button class="btn-primary btn-roll-dice" id="arena-roll-btn" onclick="handleDiceClick()">
+                            <i class="fa-solid fa-dice-d20"></i> ROLL DICE
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Rules & Fair Play Info -->
+                <div class="card mt-2 p-2">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <small class="font-weight-bold text-gold"><i class="fa-solid fa-book-open"></i> Ludo Game Rules:</small>
+                        <small class="text-success"><i class="fa-solid fa-shield-halved"></i> 100% Fair AI & Multiplayer</small>
+                    </div>
+                    <p class="text-muted small mb-0" style="font-size: 0.72rem; line-height: 1.3;">
+                        • Yard se Goti nikalne ke liye <strong>6</strong> aana zaroori hai.<br>
+                        • Opponent goti kaatne ya 6 aane par extra turn milti hai.<br>
+                        • Star (★) wale 8 boxes safe hain jahan goti nahi mar sakti.<br>
+                        • Center finish (Crown 👑) pohcha kar pot jeetain!
+                    </p>
+                </div>
+            </section>
+
+            <!-- ================= VIEW: RECHARGE / DEPOSIT (WITH UPI & QR) ================= -->
+            <section id="view-recharge" class="app-view">
+                <div class="card deposit-card">
+                    <h3 class="card-heading"><i class="fa-solid fa-qrcode text-gold"></i> Fast Recharge & QR Pay</h3>
+                    
+                    <!-- Payment Methods Tabs -->
+                    <div class="payment-method-selector">
+                        <div class="pm-option active" data-method="upi" onclick="selectPaymentMethod('upi')">
+                            <i class="fa-solid fa-qrcode"></i>
+                            <span>UPI & QR</span>
+                        </div>
+                        <div class="pm-option" data-method="easypaisa" onclick="selectPaymentMethod('easypaisa')">
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+                            <span>Easypaisa</span>
+                        </div>
+                        <div class="pm-option" data-method="jazzcash" onclick="selectPaymentMethod('jazzcash')">
+                            <i class="fa-solid fa-money-bill-wave"></i>
+                            <span>JazzCash</span>
+                        </div>
+                        <div class="pm-option" data-method="usdt" onclick="selectPaymentMethod('usdt')">
+                            <i class="fa-brands fa-bitcoin"></i>
+                            <span>USDT</span>
+                        </div>
+                    </div>
+
+                    <!-- Live QR Code Card -->
+                    <div class="qr-code-box" id="qr-code-box">
+                        <div class="qr-image-wrap">
+                            <img id="pm-qr-image" src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=upi://pay?pa=asgames@okaxis" alt="Scan to Pay">
+                        </div>
+                        <span class="qr-hint">Scan with GPay, PhonePe, Paytm, Easypaisa, or Any UPI App</span>
+                    </div>
+
+                    <!-- Payment Instructions Card -->
+                    <div class="payment-instructions" id="payment-instructions">
+                        <div class="instruction-row">
+                            <span class="lbl" id="pm-title-lbl">UPI ID / Title:</span>
+                            <strong class="val" id="pm-account-title">AS Games Official</strong>
+                        </div>
+                        <div class="instruction-row">
+                            <span class="lbl" id="pm-acc-lbl">Account / UPI Address:</span>
+                            <div class="copy-wrap">
+                                <strong class="val text-gold" id="pm-account-number">asgames@okaxis</strong>
+                                <button class="btn-copy" onclick="copyText('pm-account-number')"><i class="fa-regular fa-copy"></i> Copy</button>
+                            </div>
+                        </div>
+                        <p class="instruction-note">
+                            <i class="fa-solid fa-circle-exclamation text-warning"></i> Pay via Scan QR or transfer to above account, then enter <strong>Transaction ID / UTR</strong> below. Balance is verified & credited automatically.
+                        </p>
+                    </div>
+
+                    <!-- Amount Selection Presets -->
+                    <div class="amount-presets">
+                        <span class="preset-label">Select Amount (Rs.):</span>
+                        <div class="preset-chips">
+                            <button class="chip" onclick="setDepositAmount(200)">200</button>
+                            <button class="chip active" onclick="setDepositAmount(500)">500</button>
+                            <button class="chip" onclick="setDepositAmount(1000)">1,000</button>
+                            <button class="chip" onclick="setDepositAmount(2000)">2,000</button>
+                            <button class="chip" onclick="setDepositAmount(5000)">5,000</button>
+                            <button class="chip" onclick="setDepositAmount(10000)">10,000</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Deposit Amount (Rs.)</label>
+                        <input type="number" id="deposit-amount-input" class="form-control" value="500" min="200" placeholder="Minimum Rs.200">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Transaction ID / UTR Ref Number</label>
+                        <input type="text" id="deposit-txid-input" class="form-control" placeholder="e.g. 23894729104 or 12-digit UTR">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Sender Account / Phone / UPI (Optional)</label>
+                        <input type="text" id="deposit-sender-input" class="form-control" placeholder="e.g. 0300******* or user@upi">
+                    </div>
+
+                    <button class="btn-primary w-100" onclick="submitDeposit()">
+                        <i class="fa-solid fa-check-circle"></i> SUBMIT RECHARGE REQUEST
+                    </button>
+                </div>
+            </section>
+
+            <!-- ================= VIEW: WITHDRAWAL (WITH SAVED ACCOUNTS) ================= -->
+            <section id="view-withdraw" class="app-view">
+                <div class="card withdraw-card">
+                    <h3 class="card-heading"><i class="fa-solid fa-money-bill-transfer text-gold"></i> Fast Withdrawal</h3>
+                    
+                    <div class="balance-display-box">
+                        <span>Available Balance:</span>
+                        <h2>Rs. <span id="withdraw-available-balance">0.00</span></h2>
+                    </div>
+
+                    <!-- Saved Accounts Selection Box -->
+                    <div class="saved-accounts-section">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <label class="mb-0 font-weight-bold">Select Saved Withdrawal Account:</label>
+                            <div class="add-acc-btns">
+                                <button class="btn-sm btn-outline-gold" onclick="openAddCardModal('bank')">+ Add Bank</button>
+                                <button class="btn-sm btn-outline-gold ml-1" onclick="openAddCardModal('upi')">+ Add UPI</button>
+                            </div>
+                        </div>
+
+                        <div id="saved-cards-list" class="saved-cards-list">
+                            <p class="text-center text-muted py-2">Loading saved accounts...</p>
+                        </div>
+                    </div>
+
+                    <div class="form-group mt-3">
+                        <label>Withdrawal Amount (Rs.)</label>
+                        <input type="number" id="withdraw-amount" class="form-control" placeholder="Minimum Rs.500" min="500">
+                    </div>
+
+                    <div class="withdraw-rules">
+                        <ul>
+                            <li><i class="fa-solid fa-circle-check text-success"></i> 24/7 Automated Payouts to your saved Bank Account / UPI.</li>
+                            <li><i class="fa-solid fa-circle-check text-success"></i> 0% withdrawal processing fee.</li>
+                            <li><i class="fa-solid fa-circle-check text-success"></i> Details saved securely so you don't re-type them!</li>
+                        </ul>
+                    </div>
+
+                    <button class="btn-primary w-100" onclick="submitWithdrawal()">
+                        <i class="fa-solid fa-paper-plane"></i> SUBMIT WITHDRAWAL
+                    </button>
+                </div>
+            </section>
+
+            <!-- ================= VIEW: PROMOTION / REFERRAL ================= -->
+            <section id="view-promotion" class="app-view">
+                <div class="promotion-header">
+                    <h2><i class="fa-solid fa-users-rays text-gold"></i> Agency Program</h2>
+                    <p>Invite friends and earn 3 levels of perpetual commissions!</p>
+                </div>
+
+                <div class="ref-stats-cards">
+                    <div class="stat-card">
+                        <span class="label">Total Commission</span>
+                        <h3 class="val">Rs. <span id="ref-total-commission">0.00</span></h3>
+                    </div>
+                    <div class="stat-card">
+                        <span class="label">Total Team</span>
+                        <h3 class="val"><span id="ref-total-team">0</span> Players</h3>
+                    </div>
+                </div>
+
+                <div class="card invite-share-card">
+                    <h4>Your Exclusive Invitation Code</h4>
+                    <div class="share-code-box">
+                        <span class="code-text" id="my-invitation-code">AS------</span>
+                        <button class="btn-copy" onclick="copyText('my-invitation-code')"><i class="fa-regular fa-copy"></i> Copy Code</button>
+                    </div>
+
+                    <h4 class="mt-3">Your Referral Link</h4>
+                    <div class="share-code-box">
+                        <span class="link-text" id="my-invitation-link">https://asgames.com/#/register?invitationCode=...</span>
+                        <button class="btn-copy" onclick="copyReferralLink()"><i class="fa-solid fa-link"></i> Copy Link</button>
+                    </div>
+                </div>
+
+                <div class="card team-level-card">
+                    <h4>Team Tier Breakdown</h4>
+                    <div class="tier-list">
+                        <div class="tier-item">
+                            <div class="tier-left">
+                                <span class="tier-badge t1">Tier 1</span>
+                                <span class="tier-name">Direct Subordinates</span>
+                            </div>
+                            <div class="tier-right">
+                                <strong id="tier1-count">0</strong> Players
+                                <small class="text-gold">0.6% Commission</small>
+                            </div>
+                        </div>
+                        <div class="tier-item">
+                            <div class="tier-left">
+                                <span class="tier-badge t2">Tier 2</span>
+                                <span class="tier-name">Level 2 Subordinates</span>
+                            </div>
+                            <div class="tier-right">
+                                <strong id="tier2-count">0</strong> Players
+                                <small class="text-gold">0.3% Commission</small>
+                            </div>
+                        </div>
+                        <div class="tier-item">
+                            <div class="tier-left">
+                                <span class="tier-badge t3">Tier 3</span>
+                                <span class="tier-name">Level 3 Subordinates</span>
+                            </div>
+                            <div class="tier-right">
+                                <strong id="tier3-count">0</strong> Players
+                                <small class="text-gold">0.1% Commission</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= VIEW: PROFILE / MINE ================= -->
+            <section id="view-profile" class="app-view">
+                <div class="profile-header-card">
+                    <div class="user-avatar-wrap">
+                        <div class="avatar"><i class="fa-solid fa-user-astronaut"></i></div>
+                        <div class="vip-tag" id="profile-vip-tag">VIP 1</div>
+                    </div>
+                    <div class="user-info-text">
+                        <h3 id="profile-phone">Please Login</h3>
+                        <span class="user-uid" id="profile-uid">UID: ------</span>
+                    </div>
+                </div>
+
+                <div class="profile-balance-strip">
+                    <div class="strip-item">
+                        <span class="lbl">Wallet Balance</span>
+                        <h3 class="val">Rs. <span id="profile-balance">0.00</span></h3>
+                    </div>
+                    <div class="strip-actions">
+                        <button class="btn-sm btn-deposit" onclick="switchTab('recharge')"><i class="fa-solid fa-plus"></i> Recharge</button>
+                        <button class="btn-sm btn-withdraw" onclick="switchTab('withdraw')"><i class="fa-solid fa-arrow-up-from-bracket"></i> Withdraw</button>
+                    </div>
+                </div>
+
+                <div class="profile-menu-list">
+                    <div class="menu-item" onclick="switchTab('wingo'); switchHistoryTab('mybets');">
+                        <div class="icon-wrap"><i class="fa-solid fa-clock-rotate-left text-gold"></i></div>
+                        <span>Win Go Records</span>
+                        <i class="fa-solid fa-chevron-right arrow"></i>
+                    </div>
+                    <div class="menu-item" onclick="switchTab('satta')">
+                        <div class="icon-wrap"><i class="fa-solid fa-clover text-success"></i></div>
+                        <span>Satta King Records</span>
+                        <i class="fa-solid fa-chevron-right arrow"></i>
+                    </div>
+                    <div class="menu-item" onclick="openTransactionModal()">
+                        <div class="icon-wrap"><i class="fa-solid fa-receipt text-info"></i></div>
+                        <span>Wallet Transactions</span>
+                        <i class="fa-solid fa-chevron-right arrow"></i>
+                    </div>
+                    <div class="menu-item" onclick="switchTab('promotion')">
+                        <div class="icon-wrap"><i class="fa-solid fa-users text-primary"></i></div>
+                        <span>Agency Center</span>
+                        <i class="fa-solid fa-chevron-right arrow"></i>
+                    </div>
+                    <div class="menu-item" onclick="openCustomerService()">
+                        <div class="icon-wrap"><i class="fa-brands fa-telegram text-info"></i></div>
+                        <span>24/7 Customer Service</span>
+                        <i class="fa-solid fa-chevron-right arrow"></i>
+                    </div>
+                    <div class="menu-item" onclick="window.open('/admin', '_blank')">
+                        <div class="icon-wrap"><i class="fa-solid fa-shield-halved text-danger"></i></div>
+                        <span>Admin Control Center</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+                    </div>
+                    <div class="menu-item logout-item" id="logout-menu-item" onclick="handleLogout()" style="display: none;">
+                        <div class="icon-wrap"><i class="fa-solid fa-power-off text-danger"></i></div>
+                        <span>Log Out</span>
+                        <i class="fa-solid fa-chevron-right arrow"></i>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Bottom Navigation Bar -->
+        <nav class="bottom-nav">
+            <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+            </button>
+            <button class="nav-btn" data-tab="wingo" onclick="switchTab('wingo')">
+                <i class="fa-solid fa-gamepad"></i>
+                <span>Win Go</span>
+            </button>
+            <button class="nav-btn" data-tab="satta" onclick="switchTab('satta')">
+                <i class="fa-solid fa-clover"></i>
+                <span>Satta</span>
+            </button>
+            <button class="nav-btn" data-tab="ludo" onclick="switchTab('ludo')">
+                <i class="fa-solid fa-dice"></i>
+                <span>Ludo</span>
+            </button>
+            <button class="nav-btn" data-tab="recharge" onclick="switchTab('recharge')">
+                <i class="fa-solid fa-wallet"></i>
+                <span>Wallet</span>
+            </button>
+            <button class="nav-btn" data-tab="profile" onclick="switchTab('profile')">
+                <i class="fa-solid fa-user"></i>
+                <span>Mine</span>
+            </button>
+        </nav>
+
+        <!-- ================= MODALS ================= -->
+
+        <!-- Auth Modal -->
+        <div class="modal-backdrop" id="auth-modal">
+            <div class="modal-box auth-box">
+                <button class="modal-close" onclick="closeAuthModal()"><i class="fa-solid fa-xmark"></i></button>
+                <div class="auth-tabs">
+                    <button class="auth-tab-btn active" id="tab-login-btn" onclick="toggleAuthTab('login')">Login</button>
+                    <button class="auth-tab-btn" id="tab-register-btn" onclick="toggleAuthTab('register')">Register</button>
+                </div>
+
+                <div class="auth-form-body">
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-phone"></i> Mobile Phone Number</label>
+                        <input type="text" id="auth-phone" class="form-control" placeholder="e.g. 03001234567">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-lock"></i> Password</label>
+                        <input type="password" id="auth-password" class="form-control" placeholder="At least 6 characters">
+                    </div>
+                    <div class="form-group" id="auth-invite-group" style="display: none;">
+                        <label><i class="fa-solid fa-gift text-gold"></i> Invitation Code (Optional)</label>
+                        <input type="text" id="auth-invitation" class="form-control" value="{{ invitationCode }}" placeholder="e.g. AS123456">
+                    </div>
+
+                    <button class="btn-primary w-100 mt-3" id="auth-submit-btn" onclick="submitAuth()">
+                        LOGIN
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Saved Withdrawal Account Modal -->
+        <div class="modal-backdrop" id="add-card-modal">
+            <div class="modal-box">
+                <button class="modal-close" onclick="closeAddCardModal()"><i class="fa-solid fa-xmark"></i></button>
+                <h3 class="card-heading" id="add-card-title"><i class="fa-solid fa-building-columns text-gold"></i> Add Bank Details</h3>
+                
+                <div class="form-group">
+                    <label>Account Holder Name</label>
+                    <input type="text" id="new-card-holder" class="form-control" placeholder="Exact name on account">
+                </div>
+
+                <!-- Bank Fields -->
+                <div id="new-bank-fields">
+                    <div class="form-group">
+                        <label>Bank Name</label>
+                        <input type="text" id="new-bank-name" class="form-control" placeholder="e.g. HBL, Meezan, SBI, PNB">
+                    </div>
+                    <div class="form-group">
+                        <label>Account Number / IBAN</label>
+                        <input type="text" id="new-bank-number" class="form-control" placeholder="Account Number">
+                    </div>
+                    <div class="form-group">
+                        <label>IFSC Code / Branch Code</label>
+                        <input type="text" id="new-bank-ifsc" class="form-control" placeholder="e.g. SBIN0001234">
+                    </div>
+                </div>
+
+                <!-- UPI Fields -->
+                <div id="new-upi-fields" style="display: none;">
+                    <div class="form-group">
+                        <label>UPI ID</label>
+                        <input type="text" id="new-upi-id" class="form-control" placeholder="e.g. yourname@okaxis / paytm">
+                    </div>
+                </div>
+
+                <button class="btn-primary w-100 mt-3" onclick="submitSaveAccount()">
+                    <i class="fa-solid fa-save"></i> SAVE ACCOUNT
+                </button>
+            </div>
+        </div>
+
+        <!-- Bet Slip Modal -->
+        <div class="bottom-sheet-backdrop" id="betslip-modal">
+            <div class="bottom-sheet-box">
+                <div class="sheet-header">
+                    <h4 id="bs-title">Win Go 1M: Green</h4>
+                    <button class="sheet-close" onclick="closeBetSlip()"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="sheet-body">
+                    <span class="sheet-sublabel">Select Contract Money:</span>
+                    <div class="amount-chips-row">
+                        <button class="chip-btn active" data-amount="10" onclick="setBetAmount(10)">10</button>
+                        <button class="chip-btn" data-amount="50" onclick="setBetAmount(50)">50</button>
+                        <button class="chip-btn" data-amount="100" onclick="setBetAmount(100)">100</button>
+                        <button class="chip-btn" data-amount="500" onclick="setBetAmount(500)">500</button>
+                        <button class="chip-btn" data-amount="1000" onclick="setBetAmount(1000)">1000</button>
+                    </div>
+
+                    <span class="sheet-sublabel mt-3">Select Multiplier:</span>
+                    <div class="multiplier-chips-row">
+                        <button class="mult-btn active" data-mult="1" onclick="setBetMultiplier(1)">X1</button>
+                        <button class="mult-btn" data-mult="5" onclick="setBetMultiplier(5)">X5</button>
+                        <button class="mult-btn" data-mult="10" onclick="setBetMultiplier(10)">X10</button>
+                        <button class="mult-btn" data-mult="20" onclick="setBetMultiplier(20)">X20</button>
+                        <button class="mult-btn" data-mult="50" onclick="setBetMultiplier(50)">X50</button>
+                        <button class="mult-btn" data-mult="100" onclick="setBetMultiplier(100)">X100</button>
+                    </div>
+
+                    <div class="total-summary-row">
+                        <span>Total Bet Amount:</span>
+                        <strong class="total-price">Rs. <span id="bs-total-amount">10</span></strong>
+                    </div>
+
+                    <button class="btn-primary w-100 mt-2" onclick="confirmBet()">
+                        <i class="fa-solid fa-check"></i> CONFIRM BET
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Result Popup Modal -->
+        <div class="modal-backdrop" id="result-modal">
+            <div class="modal-box result-box">
+                <button class="modal-close" onclick="closeResultModal()"><i class="fa-solid fa-xmark"></i></button>
+                <div class="result-header">
+                    <span class="result-label">PERIOD RESULT</span>
+                    <h3 id="res-period-id">20261020084</h3>
+                </div>
+                <div class="result-body">
+                    <div class="winning-ball" id="res-winning-ball">7</div>
+                    <div class="result-tags">
+                        <span class="badge" id="res-color-badge">Green</span>
+                        <span class="badge" id="res-size-badge">Big</span>
+                    </div>
+                    <button class="btn-primary w-100 mt-3" onclick="closeResultModal()">CONTINUE</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Transactions History Modal -->
+        <div class="modal-backdrop" id="tx-modal">
+            <div class="modal-box tx-box">
+                <button class="modal-close" onclick="closeTransactionModal()"><i class="fa-solid fa-xmark"></i></button>
+                <h3 class="card-heading"><i class="fa-solid fa-receipt text-gold"></i> Transaction Ledger</h3>
+                <div class="tx-list-wrap" id="tx-list-wrap">
+                    <p class="text-center text-muted py-3">Loading transactions...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Alert Container -->
+        <div class="toast-container" id="toast-container"></div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="/static/js/app.js"></script>
+    <script src="/static/js/wingo.js"></script>
+    <script src="/static/js/ludo.js"></script>
+</body>
+</html>

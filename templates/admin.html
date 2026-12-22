@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AS Games - Super Admin Control Center</title>
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Admin CSS -->
+    <link rel="stylesheet" href="/static/css/admin.css">
+</head>
+<body>
+    <div class="admin-wrapper">
+
+        <!-- Admin Login Screen -->
+        <div id="admin-login-screen" class="login-card-wrap" {% if is_logged_in %}style="display: none;"{% endif %}>
+            <div class="admin-login-box">
+                <div class="login-brand">
+                    <i class="fa-solid fa-shield-halved text-gold"></i>
+                    <h2>AS GAMES ADMIN</h2>
+                    <p>Super Administrator Portal</p>
+                </div>
+                <div class="form-group">
+                    <label>Admin Username / Phone</label>
+                    <input type="text" id="admin-username" class="form-control" value="admin">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="admin-password" class="form-control" placeholder="••••••••">
+                </div>
+                <button class="btn-primary w-100" onclick="submitAdminLogin()">
+                    <i class="fa-solid fa-lock-open"></i> AUTHENTICATE
+                </button>
+                <div class="text-center mt-3">
+                    <small class="text-muted">Default: admin / admin123456</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Admin Dashboard View -->
+        <div id="admin-dashboard-screen" class="dashboard-wrap" {% if not is_logged_in %}style="display: none;"{% endif %}>
+            <!-- Sidebar Navigation -->
+            <aside class="admin-sidebar">
+                <div class="sidebar-brand">
+                    <i class="fa-solid fa-crown text-gold"></i>
+                    <span>AS <strong>GAMES</strong></span>
+                </div>
+                <nav class="sidebar-nav">
+                    <button class="s-nav-btn active" data-tab="overview" onclick="switchAdminTab('overview')">
+                        <i class="fa-solid fa-gauge"></i> Overview
+                    </button>
+                    <button class="s-nav-btn" data-tab="game" onclick="switchAdminTab('game')">
+                        <i class="fa-solid fa-gamepad"></i> Win Go Control
+                    </button>
+                    <button class="s-nav-btn" data-tab="satta" onclick="switchAdminTab('satta')">
+                        <i class="fa-solid fa-clover"></i> Satta King Control
+                    </button>
+                    <button class="s-nav-btn" data-tab="ludo" onclick="switchAdminTab('ludo')">
+                        <i class="fa-solid fa-dice"></i> Ludo Board & Bot
+                    </button>
+                    <button class="s-nav-btn" data-tab="deposits" onclick="switchAdminTab('deposits')">
+                        <i class="fa-solid fa-arrow-down-long"></i> Deposits <span class="badge" id="badge-pending-dep">0</span>
+                    </button>
+                    <button class="s-nav-btn" data-tab="withdrawals" onclick="switchAdminTab('withdrawals')">
+                        <i class="fa-solid fa-arrow-up-long"></i> Withdrawals <span class="badge" id="badge-pending-with">0</span>
+                    </button>
+                    <button class="s-nav-btn" data-tab="users" onclick="switchAdminTab('users')">
+                        <i class="fa-solid fa-users"></i> Users & Passwords
+                    </button>
+                    <button class="s-nav-btn" data-tab="settings" onclick="switchAdminTab('settings')">
+                        <i class="fa-solid fa-gear"></i> Payment & UPI
+                    </button>
+                </nav>
+                <div class="sidebar-footer">
+                    <button class="btn-logout" onclick="adminLogout()"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+                    <a href="/" target="_blank" class="view-site-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open Player App</a>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="admin-main">
+                <!-- Top Header -->
+                <header class="main-header">
+                    <div class="header-title">
+                        <h2 id="section-title">Platform Overview</h2>
+                    </div>
+                    <div class="header-user">
+                        <span class="user-pill"><i class="fa-solid fa-user-shield"></i> Master Admin</span>
+                    </div>
+                </header>
+
+                <div class="main-body">
+
+                    <!-- TAB 1: OVERVIEW -->
+                    <section id="atab-overview" class="admin-tab active">
+                        <div class="kpi-grid">
+                            <div class="kpi-card">
+                                <div class="kpi-icon icon-users"><i class="fa-solid fa-users"></i></div>
+                                <div class="kpi-info">
+                                    <span class="title">Total Players</span>
+                                    <h3 id="stat-total-users">0</h3>
+                                </div>
+                            </div>
+                            <div class="kpi-card">
+                                <div class="kpi-icon icon-wallet"><i class="fa-solid fa-wallet"></i></div>
+                                <div class="kpi-info">
+                                    <span class="title">Player Balances</span>
+                                    <h3>Rs. <span id="stat-player-balances">0.00</span></h3>
+                                </div>
+                            </div>
+                            <div class="kpi-card">
+                                <div class="kpi-icon icon-profit"><i class="fa-solid fa-chart-line"></i></div>
+                                <div class="kpi-info">
+                                    <span class="title">Platform Net Margin</span>
+                                    <h3 class="text-success">Rs. <span id="stat-net-profit">0.00</span></h3>
+                                </div>
+                            </div>
+                            <div class="kpi-card">
+                                <div class="kpi-icon icon-pending"><i class="fa-solid fa-clock"></i></div>
+                                <div class="kpi-info">
+                                    <span class="title">Pending Approvals</span>
+                                    <h3 id="stat-pending-total">0</h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Live Game Status Widget in Overview -->
+                        <div class="card mt-4">
+                            <h3 class="card-heading"><i class="fa-solid fa-satellite-dish text-gold"></i> Live Game Monitor (Win Go 1M)</h3>
+                            <div class="live-monitor-row">
+                                <div class="monitor-box">
+                                    <span>Active Period:</span>
+                                    <h2 id="ov-period-id">Loading...</h2>
+                                </div>
+                                <div class="monitor-box">
+                                    <span>Countdown:</span>
+                                    <h2 class="text-gold" id="ov-countdown">00:00</h2>
+                                </div>
+                                <div class="monitor-box">
+                                    <span>Algorithm Mode:</span>
+                                    <h2 id="ov-mode">House Edge (Profit)</h2>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- TAB 2: WIN GO GAME CONTROLLER -->
+                    <section id="atab-game" class="admin-tab">
+                        <div class="card">
+                            <h3 class="card-heading"><i class="fa-solid fa-wand-magic-sparkles text-gold"></i> Next Round Result Override</h3>
+                            <p class="text-muted mb-3">You can manually force the winning number for the next round, or leave it on Smart House-Edge mode to maximize platform profit automatically.</p>
+                            
+                            <div class="current-override-banner">
+                                <span>Active Override:</span>
+                                <strong id="active-override-label" class="text-warning">NONE (Auto Mode)</strong>
+                                <button class="btn-sm btn-danger ml-2" onclick="clearOverride()">Clear Override</button>
+                            </div>
+
+                            <div class="control-row mt-3">
+                                <label>Pick Next Winning Number (0 - 9):</label>
+                                <div class="override-grid">
+                                    <button class="num-btn num-0" onclick="setNextOverride(0)">0 (R+V)</button>
+                                    <button class="num-btn num-1" onclick="setNextOverride(1)">1 (G)</button>
+                                    <button class="num-btn num-2" onclick="setNextOverride(2)">2 (R)</button>
+                                    <button class="num-btn num-3" onclick="setNextOverride(3)">3 (G)</button>
+                                    <button class="num-btn num-4" onclick="setNextOverride(4)">4 (R)</button>
+                                    <button class="num-btn num-5" onclick="setNextOverride(5)">5 (G+V)</button>
+                                    <button class="num-btn num-6" onclick="setNextOverride(6)">6 (R)</button>
+                                    <button class="num-btn num-7" onclick="setNextOverride(7)">7 (G)</button>
+                                    <button class="num-btn num-8" onclick="setNextOverride(8)">8 (R)</button>
+                                    <button class="num-btn num-9" onclick="setNextOverride(9)">9 (G)</button>
+                                </div>
+                            </div>
+
+                            <hr class="divider">
+
+                            <div class="control-row">
+                                <label>Default Game Mode:</label>
+                                <div class="mode-options">
+                                    <label class="radio-label">
+                                        <input type="radio" name="game-mode-rad" value="house_edge" checked onchange="changeGameMode('house_edge')">
+                                        <span><strong>Smart House-Edge (Recommended)</strong> - Automatically chooses the outcome with lowest player payout to ensure platform profit.</span>
+                                    </label>
+                                    <label class="radio-label">
+                                        <input type="radio" name="game-mode-rad" value="random" onchange="changeGameMode('random')">
+                                        <span><strong>Pure Random</strong> - Unbiased fair RNG (0-9).</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Live Active Bets in Current Period -->
+                        <div class="card mt-3">
+                            <h3 class="card-heading"><i class="fa-solid fa-coins text-gold"></i> Live Bets in Current Round</h3>
+                            <div class="table-responsive">
+                                <table class="admin-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Type</th>
+                                            <th>Option</th>
+                                            <th>Total Amount Wagered</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="live-bets-table">
+                                        <tr><td colspan="3" class="text-center text-muted">No bets in this round yet.</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- TAB 3: SATTA KING CONTROLLER -->
+                    <section id="atab-satta" class="admin-tab">
+                        <div class="card">
+                            <h3 class="card-heading"><i class="fa-solid fa-clover text-gold"></i> Satta King Live Scraped Results</h3>
+                            <p class="text-muted mb-3">Live Satta King numbers automatically scraped from internet. You can also manually set or override any market result.</p>
+                            
+                            <div class="satta-markets-grid mb-3">
+                                <div class="satta-box dswr">
+                                    <span class="m-title">DISAWAR</span>
+                                    <div class="m-result" id="adm-satta-DISAWAR">--</div>
+                                </div>
+                                <div class="satta-box frbd">
+                                    <span class="m-title">FARIDABAD</span>
+                                    <div class="m-result" id="adm-satta-FARIDABAD">--</div>
+                                </div>
+                                <div class="satta-box gzbd">
+                                    <span class="m-title">GHAZIABAD</span>
+                                    <div class="m-result" id="adm-satta-GHAZIABAD">--</div>
+                                </div>
+                                <div class="satta-box gali">
+                                    <span class="m-title">GALI</span>
+                                    <div class="m-result" id="adm-satta-GALI">--</div>
+                                </div>
+                            </div>
+
+                            <hr class="divider">
+
+                            <h4 class="mb-2">Manual Market Result Setter (Overrides & Settles Bets):</h4>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Select Market</label>
+                                    <select id="adm-satta-market" class="form-control">
+                                        <option value="GALI">Gali</option>
+                                        <option value="DISAWAR">Disawar</option>
+                                        <option value="FARIDABAD">Faridabad</option>
+                                        <option value="GHAZIABAD">Ghaziabad</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Winning Number (2 Digits: 00 to 99)</label>
+                                    <input type="number" id="adm-satta-number" class="form-control" placeholder="e.g. 47" min="0" max="99">
+                                </div>
+                            </div>
+                            <button class="btn-primary mt-2" onclick="submitAdminSattaResult()">
+                                <i class="fa-solid fa-check-double"></i> SET RESULT & SETTLE ALL BETS
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- TAB: LUDO CONTROLLER -->
+                    <section id="atab-ludo" class="admin-tab">
+                        <div class="card">
+                            <h3 class="card-heading"><i class="fa-solid fa-dice text-gold"></i> Classic Ludo & AI Bot Control</h3>
+                            <p class="text-muted mb-3">Configure how AI Bots play against human players when no opponent is found, and set platform commission fee.</p>
+
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>AI Bot Gameplay & Dice Rigging Mode</label>
+                                    <select id="adm-ludo-bot-mode" class="form-control">
+                                        <option value="smart">Smart AI (Balanced Competitive Gameplay)</option>
+                                        <option value="house_edge">Smart House-Edge (Bot Advantage / Guarantee Platform Profit)</option>
+                                        <option value="player_win">Player Easy Mode (Human Player Wins More Often)</option>
+                                        <option value="fair">Pure Fair RNG (Unbiased 50/50)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Platform Commission Fee on Winning Pot (%)</label>
+                                    <input type="number" id="adm-ludo-commission" class="form-control" value="10" min="0" max="50">
+                                </div>
+                            </div>
+
+                            <button class="btn-primary mt-2" onclick="saveAdminLudoSettings()">
+                                <i class="fa-solid fa-save"></i> UPDATE LUDO SETTINGS
+                            </button>
+                        </div>
+
+                        <!-- Active Ludo Rooms Viewer -->
+                        <div class="card mt-3">
+                            <h3 class="card-heading"><i class="fa-solid fa-network-wired text-gold"></i> Live Active Ludo Rooms</h3>
+                            <div class="table-responsive">
+                                <table class="admin-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Room ID</th>
+                                            <th>Mode</th>
+                                            <th>Entry Fee</th>
+                                            <th>Players</th>
+                                            <th>Current Turn</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adm-ludo-rooms-table">
+                                        <tr><td colspan="6" class="text-center text-muted">No active Ludo rooms currently playing.</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- TAB 4: DEPOSITS APPROVAL -->
+                    <section id="atab-deposits" class="admin-tab">
+                        <div class="card">
+                            <h3 class="card-heading"><i class="fa-solid fa-arrow-down-long text-success"></i> Pending Player Recharges</h3>
+                            <div class="table-responsive">
+                                <table class="admin-table">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Player Phone</th>
+                                            <th>Method</th>
+                                            <th>Amount</th>
+                                            <th>TID / UTR</th>
+                                            <th>Sender Info</th>
+                                            <th>Time</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="deposits-table-body">
+                                        <tr><td colspan="8" class="text-center text-muted">Loading pending deposits...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- TAB 5: WITHDRAWALS APPROVAL -->
+                    <section id="atab-withdrawals" class="admin-tab">
+                        <div class="card">
+                            <h3 class="card-heading"><i class="fa-solid fa-arrow-up-long text-danger"></i> Pending Withdrawal Requests</h3>
+                            <div class="table-responsive">
+                                <table class="admin-table">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Player Phone</th>
+                                            <th>Method</th>
+                                            <th>Amount</th>
+                                            <th>Saved Account Details</th>
+                                            <th>Time</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="withdrawals-table-body">
+                                        <tr><td colspan="7" class="text-center text-muted">Loading pending withdrawals...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- TAB 6: USERS & PASSWORDS -->
+                    <section id="atab-users" class="admin-tab">
+                        <div class="card">
+                            <div class="card-header-flex">
+                                <h3 class="card-heading"><i class="fa-solid fa-users text-gold"></i> Player Database & Passwords</h3>
+                                <div class="search-box">
+                                    <input type="text" id="user-search-input" placeholder="Search phone or code..." onkeyup="searchUsers()">
+                                </div>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="admin-table">
+                                    <thead>
+                                        <tr>
+                                            <th>UID</th>
+                                            <th>Phone</th>
+                                            <th style="color:#F5A623;"><i class="fa-solid fa-key"></i> Password</th>
+                                            <th>Balance (Rs.)</th>
+                                            <th>Invite Code</th>
+                                            <th>Referred By</th>
+                                            <th>Status</th>
+                                            <th>Registered</th>
+                                            <th>Adjust Balance</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="users-table-body">
+                                        <tr><td colspan="9" class="text-center text-muted">Loading users...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- TAB 7: SETTINGS (WITH UPI) -->
+                    <section id="atab-settings" class="admin-tab">
+                        <div class="card">
+                            <h3 class="card-heading"><i class="fa-solid fa-gear text-gold"></i> Payment & UPI Gateway Settings</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>UPI ID (e.g. yourname@okaxis / paytm)</label>
+                                    <input type="text" id="cfg-upi-id" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label>UPI Name / Title</label>
+                                    <input type="text" id="cfg-upi-title" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label>Easypaisa Account Title</label>
+                                    <input type="text" id="cfg-ep-title" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label>Easypaisa Mobile Number</label>
+                                    <input type="text" id="cfg-ep-num" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label>JazzCash Account Title</label>
+                                    <input type="text" id="cfg-jc-title" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label>JazzCash Mobile Number</label>
+                                    <input type="text" id="cfg-jc-num" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label>USDT TRC20 Wallet Address</label>
+                                    <input type="text" id="cfg-usdt" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label>Telegram Support URL</label>
+                                    <input type="text" id="cfg-tg" class="form-control">
+                                </div>
+                            </div>
+                            <button class="btn-primary mt-3" onclick="saveSettings()">
+                                <i class="fa-solid fa-floppy-disk"></i> SAVE SETTINGS
+                            </button>
+                        </div>
+                    </section>
+
+                </div>
+            </main>
+        </div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="/static/js/admin.js"></script>
+</body>
+</html>
