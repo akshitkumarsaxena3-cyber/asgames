@@ -20,7 +20,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(BASE_DIR, "asgames.db")
 
 app = Flask(__name__, template_folder="templates", static_folder="static")
-app.config["SECRET_KEY"] = "asgames_secret_key_super_secure_2026_91club"
+app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "asgames_secret_key_super_secure_2026_91club")
 app.config["TEMPLATES_AUTO_RELOAD"] = True
 app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 0
 
@@ -403,7 +403,7 @@ def game_loop_worker():
             
         time.sleep(1)
 
-threading.Thread(target=game_loop_worker, daemon=True).start()
+# Background workers are started lazily inside the worker process (after uWSGI fork)
 
 # --- Satta King Live Internet Scraper & Auto-Settlement ---
 def scrape_satta_king_results():
@@ -493,7 +493,21 @@ def satta_background_loop():
             pass
         time.sleep(120)  # Check internet every 2 minutes
 
-threading.Thread(target=satta_background_loop, daemon=True).start()
+_workers_started = False
+_workers_lock = threading.Lock()
+
+@app.before_request
+def ensure_background_workers():
+    """Start background threads once per worker process (safe after uWSGI fork)."""
+    global _workers_started
+    if _workers_started:
+        return
+    with _workers_lock:
+        if not _workers_started:
+            threading.Thread(target=game_loop_worker, daemon=True).start()
+            if not os.environ.get("PYTHONANYWHERE_DOMAIN"):
+                threading.Thread(target=satta_background_loop, daemon=True).start()
+            _workers_started = True
 
 # --- Auth Helpers ---
 def login_required(f):
